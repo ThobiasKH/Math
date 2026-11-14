@@ -1358,7 +1358,26 @@ about intuition, allowing less rigor.
 \end{proof}
 
 \begin{proof}[Proof of (c)]
-    
+    Let $\gamma(t) = e^{2\pi i t}$ for 
+    $t \in [0,1]$. This is a loop. 
+    Calculate 
+    \[
+        f_*([\gamma]) 
+        = [f \circ \gamma]. 
+    \]
+    We take 
+    \[
+        (f \circ \gamma)(t) 
+        = (e^{2\pi i t})^2 
+        = e^{4\pi i t}
+    \]
+    which is two revolutions around the origin. 
+    Then 
+    \[
+        f_*(1) = 2
+    \]
+    so we send $\mathbb Z \mapsto 2\mathbb Z 
+    \cong \mathbb Z$. 
 \end{proof}
 
 
