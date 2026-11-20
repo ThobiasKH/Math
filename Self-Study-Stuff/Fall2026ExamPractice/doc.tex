@@ -1380,6 +1380,34 @@ about intuition, allowing less rigor.
     \cong \mathbb Z$. 
 \end{proof}
 
+\begin{prob*}
+    Let $X$ be normal. Suppose $F \subseteq U$ where 
+    $F$ is closed and $U$ is open. 
+    Prove there exists open $V$ with 
+    \[
+        F \subseteq V \subseteq \overline V \subseteq U. 
+    \]
+\end{prob*}
 
+\begin{proof}
+    If $F \subseteq U$ with $U$ open then 
+    \[
+        F, \ \text{and} \ X \setminus U 
+    \]
+    are disjoint closed sets. 
+
+    Then we can find $U' \supseteq X \setminus U$ 
+    and $V \supseteq F$ disjoint.
+    
+    We have $F \subseteq V \subseteq U$.
+    Notice then that $X \setminus U' \subseteq U$ 
+    is closed and contains $V$. Since $\overline V$ 
+    is the smallest closed set containing $V$ we have 
+    \[
+        F \subseteq V \subseteq 
+        \overline V \subseteq X \setminus U' \subseteq 
+        U.
+    \]
+\end{proof}
 
 \end{document}

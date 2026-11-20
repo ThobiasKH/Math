@@ -34,85 +34,93 @@
     having a point in common is not necessarily 
     simply connected. See[S], p.59.]
 \end{prob*}
-My god-given (non-existent) geometric intuition 
-tells me this is something like an hour glass. 
-I must confess I find it increasingly 
-frustrating how intangible homotopy is versus studying 
-homology on simplicial complexes, which in 
-contrast is nice and manageable for dumb Turing Machines! Intuitively it 
-makes sense that we should be able to pull loops taut without 
-much issue. So I posit the fundamental group is trivial. 
-Also, I cannot pretend it was hard to do a google search to check 
-whether this intuition was right.  
 
-\begin{proof}[Proof sketch]
-    We have two copies $S^2_0, S^2_1$ and identify 
-    $p_0 \sim p_1$. 
+\begin{proof}
+    We are working with two copies 
+    $S_1^2, S_2^2$ and identify 
+    $p_1 \sim p_2$. 
 
     Denote $p$ to be this common point. 
     For a loop 
     \[
-        \gamma : [0,1] \to X, \ \gamma(0) = 
-        \gamma(1) = p, 
-    \]     
-    if $\gamma$ stays entirely withing one sphere 
-    then we can contract it onto the point since $S^2$ is 
+        \gamma : [0,1] \to X, \ \gamma(0) 
+        = \gamma(1) = p, 
+    \]
+    if $\gamma$ stays entirely within one sphere 
+    then we can contract it onto $p$ since $S^2$ is 
     simply connected. 
 
     So the interesting question is if $\gamma$ 
     visits both spheres. 
-    
-    If the loop goes from one sphere to another it 
-    must necessarily pass through $p$ and we 
-    are able to pull the induced loops on $S^2_0, S_2^1$ 
-    taut indepdendently (I think). 
+    If the loop goes from one sphere to another 
+    it must necessarily pass through $p$ 
+    and we are able to pull the induced loops taut. 
 
-    So in the case where we switch spheres finitely many 
-    times this should be fine. 
+    So the interesting case is when $\gamma$ switches 
+    infinitely many times. 
 
-    If we switch spheres infinitely many times 
-    we should be able to argue that when close to 
-    $t = 1$ the loops must stay within open 
-    neighborhoods of $\gamma$ from uniform continuity. 
-
-    For rigor, suppose $\gamma$ switches 
-    spheres finitely many times $n$, letting 
-    us partition $[0,1]$ into $n$ bits 
-    $[0 = a_0,a_1], \ [a_1, a_2], \ldots, [a_{n}, a_{n + 1} = 1]$ 
-    such that 
+    Let $A = \gamma^{-1}(\{p\})$ be the fiber of $p$. 
+    Since $\gamma$ is continuous, $A$ is closed and 
     \[
-        \gamma\bigm|_{[a_i, a_{i+1}]}
+        [0,1]\setminus A = \bigcup_{i\in J}(a_i,b_i)
     \]
-    is a loop at $S^2_{0}$ if $i$ is divisible by $2$ 
-    and $S^1_{1}$ otherwise (w.log). 
+    is open with the intervals pairwise disjoint. 
+    Each $\gamma \bigm|_{[a_i,b_i]}$ is a 
+    loop based at $p$ contained 
+    within $S_1^2$ or $S_2^2$. 
 
-    Each $\gamma\bigm|_{[a_i, a_{i+1}]}$ is a 
-    loop in $S^2$ which is thus homotopic to 
-    the trivial loop since $S^2$ is simply connected. 
-    
-    Now, suppose $\gamma$ switches spheres 
-    infinitely many times (could a loop do so 
-    uncountably many times?), meaning 
+    We can choose an open $U \ni p$ consisting of two 
+    open disks entirely within one of the spheres. 
+    Then $U$ admits a strong deformation 
+    retraction 
     \[
-        \im \gamma\bigm|_{[a_i, a_{i+1}]} \subseteq
-        S_0^2 
+        h : U \times I \to U
     \]
-    for even $i$ and $S^2_1$ otherwise, with 
-    \[
-        \gamma\bigm|_{[a_i, a_{i+1}]}(a_i) 
-        = \gamma\bigm|_{[a_i,a_{i+1}]}(a_{i+1}) 
-        = p 
-    \]
-    and the crucial distinction that we have infinitely 
-    many $a_i$. 
+    onto $p$. 
 
-    Now the natural idea is to take the 
-    nullhomotopies 
+    Since $\gamma$ is uniformly continuous, there 
+    is $\delta > 0$ for which every 
+    interval $a_i,b_i$ with $b_i - a_i < \delta$ satifies 
     \[
-        H_i : [a_i, a_{i+1}] \times I     
-        \to S^{2}_{j(i)}     
+        \gamma([a_i,b_i]) \subseteq U. 
     \]
-    and define a large homotopy by combining them. 
+    Since the intervals $(a_i,b_i)$ are pairwise 
+    disjoint, there can only be finitely 
+    many of length at least $\delta$. 
+    Denbote them by $(a_1,b_1),\ldots,(a_n,b_n)$. 
+
+    For $i \in [n]$ (slang for $\{1,2,\ldots,n\}$), 
+    the restriction $\gamma \bigm|_{[a_i,b_i]}$ is 
+    a loop in one of the spheres and thus admits 
+    a nullhomotopy 
+    \[
+        H_i : [a_i,b_i] \times I \to X. 
+    \]
+
+    Set 
+    \[
+        K = [0,1] \setminus \bigcup_{i=1}^n (a_i,b_i). 
+    \]
+    We jave $\gamma(K) \subseteq U$ and 
+    can then define 
+    \[
+        H(s,t) = H_i(s,t)
+    \]
+    for $s \in [a_i,b_i]$ whenever $1 \leq i \leq n$ 
+    and 
+    \[
+        H(s,t) = h(\gamma(s),t) 
+    \]
+    for $s \in K$ otherwise. 
+
+    $K$ and the $[a_i,b_i]$'s are closed and 
+    cover $[0,1]$ so $H$ is continuous. 
+
+    From this we conclude all the loops are nullhomotpic 
+    and hence
+    \[
+        \pi_1(S^2 \wedge S^2, p) \cong \{1\}.
+    \]
 \end{proof}
 
 \end{document}
